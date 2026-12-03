@@ -202,16 +202,9 @@ productForm.addEventListener("submit", function (e) {
     description: description,
   };
 
-  // لو في وضع التعديل
-
-  if (editingIndex !== null) {
-    products[editingIndex] = product;
-  }
-
-  // لو في وضع الإضافة
-  else {
+  
     products.push(product);
-  }
+  
 
   saveproducts();
 
