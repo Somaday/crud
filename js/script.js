@@ -166,16 +166,7 @@ function renderProducts() {
 
     deleteBtn.addEventListener("click", function () {
       products.splice(index, 1);
-
-      // لو بنعدل نفس المنتج اللي اتحذف
-      if (editingIndex === index) {
-        resetForm();
-      }
-
-      // لو حذفنا منتج قبل المنتج اللي بنعدله
-      else if (editingIndex !== null && index < editingIndex) {
-        editingIndex--;
-      }
+ 
 
       saveproducts();
 
