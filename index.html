@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Management</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <h1>Product Management</h1>
+        <div class="header-actions">
+          <button class="btn_add" id="showForm" type="button">New Product</button>
+          <button class="btn_clear" id="clearAll" type="button">Clear All</button>
+        </div>
+      </header>
+
+      <section class="form-card" id="f_div" hidden>
+        <div class="form-heading">
+          <h2 id="formTitle">Add a New Product</h2>
+        </div>
+
+        <form id="productForm">
+          <div class="form-fields">
+            <div class="field">
+              <label for="productName">Product Name</label>
+              <input id="productName" type="text" placeholder="e.g. Dell Laptop" />
+            </div>
+
+            <div class="field">
+              <label for="productprice">Price</label>
+              <input id="productprice" type="number" placeholder="e.g. 15000" />
+            </div>
+
+            <div class="field">
+              <label for="productcategory">Category</label>
+              <input id="productcategory" type="text" placeholder="e.g. Electronics" />
+            </div>
+
+            <div class="field">
+              <label for="productDescription">Description</label>
+              <input id="productDescription" type="text" placeholder="description" />
+            </div>
+
+            <div class="field field-full">
+              <label for="productImg">Product Image</label>
+              <input id="productImg" type="file" accept="image/*" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn_add" type="submit" id="creat">Add Product</button>
+            <button class="btn_cancel" type="button" id="cancelEdit" hidden>Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="products-section">
+        <div class="section-heading">
+          <h2>Products</h2>
+          <span class="count-badge" id="productCount">0</span>
+        </div>
+        <div class="products-list" id="productsList"></div>
+      </section>
+    </main>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

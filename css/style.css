@@ -1,0 +1,275 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top, #c29d6855, transparent 34rem) no-repeat,
+    #fff8ed;
+  color: #38281d;
+}
+
+.container {
+  width: 1100px;
+  margin: 0 auto;
+  padding: 38px 0 64px;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+}
+
+.form-card {
+  padding: 28px;
+  border: 1px solid #f1dfca;
+  border-radius: 18px;
+  background: #fffdf9;
+  box-shadow: 2px 18px 50px #8f4b241c;
+}
+
+.form-heading {
+  display: flex;
+  margin-bottom: 22px;
+}
+
+.form-heading h2 {
+  font-size: 19px;
+}
+.header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.product-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.form-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-full {
+  flex: 1 1 100%;
+}
+
+.field label {
+  color: #493426;
+  font-size: 14px;
+}
+
+.field input {
+  width: 100%;
+  height: 46px;
+  border: 1px solid #eadbc9;
+  border-radius: 10px;
+  background: #fffaf3;
+  color: #38281d;
+  padding: 0 14px;
+}
+
+.field input:focus {
+  border-color: #df6345;
+  background: #fffdf9;
+  box-shadow: 0 0 0 4px #df63451c;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+button {
+  border: 0;
+  border-radius: 9px;
+  cursor: pointer;
+  transition:
+    transform 0.15s,
+    background 0.15s,
+    opacity 0.15s;
+}
+
+.btn_clear,
+.btn_add {
+  height: 44px;
+  padding: 0 20px;
+  background: #df6345;
+  color: #fff;
+
+  box-shadow: 0 8px 18px #df634538;
+}
+
+.btn_cancel {
+  height: 44px;
+  padding: 0 20px;
+  background: #f3e8d8;
+  color: #493426;
+}
+
+button:hover {
+  transform: translateY(1px);
+}
+
+.btn_clear:hover,
+.btn_add:hover {
+  background: #c94d32;
+}
+
+.btn_clear {
+  background: #fbe9e2;
+  color: #c94d32;
+  box-shadow: none;
+}
+
+.btn_clear:hover {
+  background: #f5d5c9;
+}
+
+.products-section {
+  margin-top: 34px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+}
+
+.count-badge {
+  border-radius: 999px;
+  background: #f8e8bd;
+  color: #80601f;
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.products-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 240px;
+  max-width: 360px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #eadbc9;
+  border-radius: 16px;
+  background: #fffdf9;
+  box-shadow: 0 10px 28px #754b2c12;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px #754b2c20;
+}
+
+.product-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 190px;
+  background: #f4eadb;
+  color: #806f5e;
+  font-size: 14px;
+}
+
+.product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.04);
+}
+
+.product-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.product-category {
+  align-self: flex-start;
+  margin-bottom: 10px;
+
+  background: #edf0e3;
+  color: #71834b;
+  padding: 5px 10px;
+  font-size: 11px;
+}
+
+.product-body h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.product-price {
+  margin: 0;
+  color: #493426;
+  font-size: 17px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn_edit,
+.btn_delete {
+  width: 60px;
+  height: 36px;
+  background: #edf0e3;
+  color: #596a37;
+  line-height: 36px;
+}
+
+.btn_delete {
+  color: white;
+  background: #df6345;
+}
