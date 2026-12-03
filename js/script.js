@@ -2,7 +2,7 @@
 
 var clearAll = document.querySelector("#clearAll");
 var showForm = document.getElementById("showForm");
-var f_div = document.getElementById("f_div");
+var formsection = document.getElementById("formsection");
 
 var productForm = document.getElementById("productForm");
 var productName = document.getElementById("productName");
@@ -38,7 +38,7 @@ function resetForm() {
 
   cancelEdit.hidden = true;
 
-  f_div.hidden = true;
+  formsection.hidden = true;
 
   editingIndex = null;
 }
@@ -159,14 +159,13 @@ function renderProducts() {
 
       cancelEdit.hidden = false;
 
-      f_div.hidden = false;
+      formsection.hidden = false;
     });
 
     // وظيفة الحذف
 
     deleteBtn.addEventListener("click", function () {
       products.splice(index, 1);
- 
 
       saveproducts();
 
@@ -202,9 +201,7 @@ productForm.addEventListener("submit", function (e) {
     description: description,
   };
 
-  
-    products.push(product);
-  
+  products.push(product);
 
   saveproducts();
 
@@ -216,7 +213,7 @@ productForm.addEventListener("submit", function (e) {
 // 7- إظهار الفورم
 
 showForm.addEventListener("click", function () {
-  f_div.hidden = false;
+  formsection.hidden = false;
 });
 
 // 8- إلغاء التعديل
