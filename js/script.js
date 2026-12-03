@@ -1,35 +1,23 @@
-// 1- تحديد عناصر HTML
-
 var clearAll = document.querySelector("#clearAll");
 var showForm = document.getElementById("showForm");
 var formsection = document.getElementById("formsection");
-
 var productForm = document.getElementById("productForm");
 var productName = document.getElementById("productName");
 var productprice = document.getElementById("productprice");
 var productcategory = document.getElementById("productcategory");
 var productDescription = document.getElementById("productDescription");
-
 var creat = document.getElementById("creat");
 var cancelEdit = document.getElementById("cancelEdit");
-
 var productCount = document.getElementById("productCount");
 var productsList = document.getElementById("productsList");
 
-// 2- جلب البيانات من LocalStorage
-
 var products = JSON.parse(localStorage.getItem("products")) || [];
 
-// متغير لمعرفة المنتج الذي نعدله
 var editingIndex = null;
-
-// 3- وظيفة حفظ المنتجات
 
 function saveproducts() {
   localStorage.setItem("products", JSON.stringify(products));
 }
-
-// 4- وظيفة تفريغ الفورم
 
 function resetForm() {
   productForm.reset();
@@ -43,24 +31,17 @@ function resetForm() {
   editingIndex = null;
 }
 
-// 5- وظيفة عرض المنتجات
-
 function renderProducts() {
   productCount.textContent = products.length + " products";
 
   productsList.innerHTML = "";
 
   products.forEach(function (product, index) {
-    // إنشاء الكارد
     var card = document.createElement("article");
     card.className = "product-card";
 
-    // جسم الكارد
-
     var body = document.createElement("div");
     body.className = "product-body";
-
-    // تصنيف المنتج
 
     if (product.category) {
       var category = document.createElement("span");
@@ -72,15 +53,11 @@ function renderProducts() {
       body.appendChild(category);
     }
 
-    // اسم المنتج
-
     var name = document.createElement("h3");
 
     name.textContent = product.name;
 
     body.appendChild(name);
-
-    // وصف المنتج
 
     var description = document.createElement("p");
 
@@ -90,13 +67,9 @@ function renderProducts() {
 
     body.appendChild(description);
 
-    // الجزء السفلي
-
     var footer = document.createElement("div");
 
     footer.className = "product-footer";
-
-    // سعر المنتج
 
     var price = document.createElement("h3");
 
@@ -106,13 +79,9 @@ function renderProducts() {
 
     footer.appendChild(price);
 
-    // أزرار التعديل والحذف
-
     var actions = document.createElement("div");
 
     actions.className = "card-actions";
-
-    // زر التعديل
 
     var editBtn = document.createElement("button");
 
@@ -123,8 +92,6 @@ function renderProducts() {
     editBtn.textContent = "Edit";
 
     actions.appendChild(editBtn);
-
-    // زر الحذف
 
     var deleteBtn = document.createElement("button");
 
@@ -141,8 +108,6 @@ function renderProducts() {
     body.appendChild(footer);
 
     card.appendChild(body);
-
-    // وظيفة التعديل
 
     editBtn.addEventListener("click", function () {
       productName.value = product.name;
@@ -162,8 +127,6 @@ function renderProducts() {
       formsection.hidden = false;
     });
 
-    // وظيفة الحذف
-
     deleteBtn.addEventListener("click", function () {
       products.splice(index, 1);
 
@@ -176,8 +139,6 @@ function renderProducts() {
   });
 }
 
-// 6- إضافة منتج جديد أو تعديل منتج
-
 productForm.addEventListener("submit", function (e) {
   e.preventDefault();
 
@@ -188,8 +149,6 @@ productForm.addEventListener("submit", function (e) {
   var category = productcategory.value.trim();
 
   var description = productDescription.value.trim();
-
-  // إنشاء object للمنتج
 
   var product = {
     name: name,
@@ -210,19 +169,13 @@ productForm.addEventListener("submit", function (e) {
   renderProducts();
 });
 
-// 7- إظهار الفورم
-
 showForm.addEventListener("click", function () {
   formsection.hidden = false;
 });
 
-// 8- إلغاء التعديل
-
 cancelEdit.addEventListener("click", function () {
   resetForm();
 });
-
-// 9- حذف كل المنتجات
 
 clearAll.addEventListener("click", function () {
   products = [];
@@ -233,7 +186,5 @@ clearAll.addEventListener("click", function () {
 
   renderProducts();
 });
-
-// 10- عرض المنتجات عند فتح الموقع
 
 renderProducts();
