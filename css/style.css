@@ -199,27 +199,10 @@ button:hover {
   box-shadow: 0 16px 34px #754b2c20;
 }
 
-.product-image {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 190px;
-  background: #f4eadb;
-  color: #806f5e;
-  font-size: 14px;
-}
+ 
 
-.product-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transition: transform 0.35s;
-}
-
-.product-card:hover .product-image img {
-  transform: scale(1.04);
-}
-
+ 
+ 
 .product-body {
   display: flex;
   flex: 1;
